@@ -1,0 +1,86 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-10 shadow p-4 rounded bg-light">
+
+      <h3 class="text-center mb-4">About Section Form</h3>
+
+      <form action="/admin/save_about" method="POST">
+
+        <input type="hidden" name="id" value="<%= about_data.length ? about_data[0].id : '' %>">
+
+        <div class="row">
+
+          <!-- LEFT SIDE -->
+          <div class="col-md-6">
+
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" name="name" class="form-control"
+                value="<%= about_data.length ? about_data[0].name : '' %>">
+            </div>
+
+            <div class="mb-3">
+              <label>Description 1</label>
+              <textarea name="description1" rows="3" class="form-control"><%= about_data.length ? about_data[0].description1 : '' %></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Quote</label>
+              <input type="text" name="quote" class="form-control"
+                value="<%= about_data.length ? about_data[0].quote : '' %>">
+            </div>
+
+            <div class="mb-3">
+              <label>Experience</label>
+              <input type="text" name="exp" class="form-control"
+                value="<%= about_data.length ? about_data[0].exp : '' %>">
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="col-md-6">
+
+            <div class="mb-3">
+              <label>Description 2</label>
+              <textarea name="description2" rows="3" class="form-control"><%= about_data.length ? about_data[0].description2 : '' %></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Hobbies</label>
+              <textarea name="hobby" rows="2" class="form-control"><%= about_data.length ? about_data[0].hobby : '' %></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Projects</label>
+              <input type="text" name="projects" class="form-control"
+                value="<%= about_data.length ? about_data[0].projects : '' %>">
+            </div>
+
+            <div class="mb-3">
+              <label>Students</label>
+              <input type="text" name="students" class="form-control"
+                value="<%= about_data.length ? about_data[0].students : '' %>">
+            </div>
+
+            <div class="mb-3">
+              <label>Countries</label>
+              <input type="text" name="countries" class="form-control"
+                value="<%= about_data.length ? about_data[0].countries : '' %>">
+            </div>
+
+          </div>
+
+        </div>
+
+        <button class="btn btn-primary w-100 mt-3">Save</button>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<%- include('Footer.ejs') %>

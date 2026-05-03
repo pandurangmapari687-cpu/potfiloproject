@@ -1,0 +1,94 @@
+<%- include('Navbar.ejs') %>
+
+<div class="content-container">
+
+  <h2 class="mb-4 fw-bold">📊 Admin Dashboard</h2>
+
+  <!-- ================= CARDS ================= -->
+  <div class="row g-4">
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center bg-primary text-white shadow">
+        <h5>About</h5>
+        <h2><%= about_count || 0 %></h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center bg-success text-white shadow">
+        <h5>Skills</h5>
+        <h2><%= skill_count || 0 %></h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center bg-warning text-white shadow">
+        <h5>Education</h5>
+        <h2><%= edu_count || 0 %></h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card p-3 text-center bg-danger text-white shadow">
+        <h5>Projects</h5>
+        <h2><%= project_count || 0 %></h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= GRAPH ================= -->
+  <div class="card mt-5 p-4 shadow">
+    <h4 class="mb-3">📈 Analytics Overview</h4>
+    <canvas id="myChart" height="120"></canvas>
+  </div>
+
+</div>
+
+<!-- ================= CHART JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+  type: 'bar', // change to: line / pie if needed
+  data: {
+    labels: ['About', 'Skills', 'Education', 'Projects'],
+    datasets: [{
+      label: 'Total Records',
+      data: [
+        <%= about_count || 0 %>,
+        <%= skill_count || 0 %>,
+        <%= edu_count || 0 %>,
+        <%= project_count || 0 %>
+      ],
+      backgroundColor: [
+        '#0d6efd',
+        '#198754',
+        '#ffc107',
+        '#dc3545'
+      ],
+      borderRadius: 10
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true
+      }
+    },
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: {
+          precision: 0
+        }
+      }
+    }
+  }
+});
+</script>
+
+<%- include('Footer.ejs') %>

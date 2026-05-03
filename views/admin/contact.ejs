@@ -1,0 +1,102 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-5">
+
+  <h2 class="mb-4">Contact Section</h2>
+
+  <!-- ================= FORM ================= -->
+  <form action="/admin/save_contact" method="post" class="mb-5">
+
+    <% var c = (contact_data && contact_data.length > 0) ? contact_data[0] : {}; %>
+
+    <div class="row">
+
+      <div class="col-md-6 mb-3">
+        <label>Name</label>
+        <input type="text" name="name" class="form-control"
+          value="<%= c.name || '' %>" required>
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label>Email</label>
+        <input type="email" name="email" class="form-control"
+          value="<%= c.email || '' %>" required>
+      </div>
+
+      <div class="col-md-12 mb-3">
+        <label>Address</label>
+        <textarea name="address" class="form-control" rows="3"><%= c.address || '' %></textarea>
+      </div>
+
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">
+      Save Contact Info
+    </button>
+
+  </form>
+
+
+  <!-- ================= TABLE ================= -->
+  <div class="card shadow p-4">
+
+    <h4 class="mb-3">
+      <i class="fas fa-list"></i> Contact Messages
+    </h4>
+
+    <table class="table table-bordered table-hover text-center">
+
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% if(all_contacts && all_contacts.length > 0){ %>
+
+          <% all_contacts.forEach(function(c, i){ %>
+
+            <% if(c.message){ %>  <!-- only user messages -->
+
+              <tr>
+                <td><%= i+1 %></td>
+                <td><%= c.name %></td>
+                <td><%= c.email %></td>
+                <td><%= c.message %></td>
+
+                <td>
+                  <a href="/admin/delete_contact/<%= c.id %>"
+                     class="btn btn-sm btn-danger"
+                     onclick="return confirm('Delete message?')">
+                     <i class="fas fa-trash"></i>
+                  </a>
+                </td>
+              </tr>
+
+            <% } %>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <tr>
+            <td colspan="5">No Messages Found</td>
+          </tr>
+
+        <% } %>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<%- include('Footer.ejs') %>

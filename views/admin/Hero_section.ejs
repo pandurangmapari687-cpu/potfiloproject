@@ -1,0 +1,63 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-5">
+
+  <div class="col-md-8 mx-auto shadow p-4 bg-light rounded">
+
+    <h3 class="text-center mb-4">Hero Section Form</h3>
+
+    <form action="/admin/save_hero_section" method="POST" enctype="multipart/form-data">
+
+      <!-- IMAGE -->
+      <div class="mb-3">
+        <label>Image</label>
+        <input type="file" name="hero_image" class="form-control">
+
+        <% if(hero_data.length){ %>
+          <img src="/<%= hero_data[0].hero_image %>" width="100" class="mt-2 rounded">
+        <% } %>
+      </div>
+
+      <!-- NAME -->
+      <div class="mb-3">
+        <label>Full Name</label>
+        <input type="text" name="fullname" class="form-control"
+          value="<%= hero_data.length ? hero_data[0].fullname : '' %>">
+      </div>
+
+      <!-- POSITION -->
+      <div class="mb-3">
+        <label>Position</label>
+        <input type="text" name="position" class="form-control"
+          value="<%= hero_data.length ? hero_data[0].position : '' %>">
+      </div>
+
+      <!-- TAGLINE -->
+      <div class="mb-3">
+        <label>Tagline</label>
+        <input type="text" name="tagline" class="form-control"
+          value="<%= hero_data.length ? hero_data[0].tagline : '' %>">
+      </div>
+
+      <!-- SUBTITLE -->
+      <div class="mb-3">
+        <label>Subtitle</label>
+        <input type="text" name="subtitle" class="form-control"
+          value="<%= hero_data.length ? hero_data[0].subtitle : '' %>">
+      </div>
+
+      <!-- DETAILS -->
+      <div class="mb-3">
+        <label>Details</label>
+        <textarea name="details" class="form-control"><%= hero_data.length ? hero_data[0].details : '' %></textarea>
+      </div>
+
+      <button class="btn btn-primary w-100">Save / Update</button>
+
+    </form>
+
+  </div>
+
+</div>
+
+<%- include('Footer.ejs') %>

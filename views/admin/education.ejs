@@ -1,0 +1,129 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-4">
+
+  <!-- ================= FORM ================= -->
+  <div class="card shadow p-4 mb-4">
+
+    <h4 class="text-center mb-3">
+      <i class="fas fa-graduation-cap"></i> Add Education
+    </h4>
+
+    <form action="/admin/save_education" method="POST">
+
+      <input type="hidden" name="id" id="edu_id">
+
+      <div class="row">
+
+        <div class="col-md-6 mb-3">
+          <label>Course / Degree</label>
+          <input type="text" name="title" id="title" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>College / University</label>
+          <input type="text" name="college" id="college" class="form-control" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Year</label>
+          <input type="text" name="year" id="year" class="form-control" placeholder="2023 - 2025" required>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Description</label>
+          <textarea name="description" id="description" class="form-control" required></textarea>
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary w-100">Save</button>
+
+    </form>
+
+  </div>
+
+
+  <!-- ================= TABLE ================= -->
+  <div class="card shadow p-4">
+
+    <h4 class="text-center mb-3">
+      <i class="fas fa-list"></i> Education List
+    </h4>
+
+    <table class="table table-bordered table-hover text-center">
+
+      <thead class="table-dark">
+        <tr>
+          <th>#</th>
+          <th>Course</th>
+          <th>College</th>
+          <th>Year</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% if(education_data && education_data.length > 0){ %>
+
+          <% education_data.forEach(function(e, i){ %>
+
+            <tr>
+              <td><%= i+1 %></td>
+              <td><%= e.title %></td>
+              <td><%= e.college %></td>
+              <td><%= e.year %></td>
+
+              <td>
+
+                <!-- EDIT -->
+                <button class="btn btn-sm btn-warning"
+                  onclick="editEdu('<%= e.id %>','<%= e.title %>','<%= e.college %>','<%= e.year %>','<%= e.description %>')">
+                  <i class="fas fa-edit"></i>
+                </button>
+
+                <!-- DELETE -->
+                <a href="/admin/delete_education/<%= e.id %>"
+                   class="btn btn-sm btn-danger"
+                   onclick="return confirm('Delete this record?')">
+                  <i class="fas fa-trash"></i>
+                </a>
+
+              </td>
+            </tr>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <tr>
+            <td colspan="5">No Education Data</td>
+          </tr>
+
+        <% } %>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+function editEdu(id, title, college, year, description){
+
+  document.getElementById("edu_id").value = id;
+  document.getElementById("title").value = title;
+  document.getElementById("college").value = college;
+  document.getElementById("year").value = year;
+  document.getElementById("description").value = description;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<%- include('Footer.ejs') %>

@@ -1,0 +1,42 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-4">
+  <div class="col-md-8 mx-auto shadow p-4 bg-light rounded">
+
+    <h3 class="text-center mb-4">Add Project</h3>
+
+    <form action="/admin/save_project" method="POST" enctype="multipart/form-data">
+
+      <div class="mb-3">
+        <label>Project Title</label>
+        <input type="text" name="title" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Tag</label>
+        <input type="text" name="tag" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label>Project Image</label>
+        <input type="file" name="image" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Project Link</label>
+        <input type="text" name="link" class="form-control">
+      </div>
+
+      <button class="btn btn-primary w-100">Save</button>
+
+    </form>
+
+  </div>
+</div>
+
+<%- include('Footer.ejs') %>

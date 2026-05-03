@@ -1,0 +1,171 @@
+<%- include('Navbar.ejs') %>
+
+<div class="container mt-5">
+
+  <div class="row">
+
+    <!-- ================= LEFT : FORM ================= -->
+    <div class="col-md-5">
+      <div class="card shadow p-4">
+
+        <h4 class="text-center mb-3">
+          <i class="fas fa-code"></i> Add Skills
+        </h4>
+
+        <form action="/admin/save_skills" method="POST">
+
+          <input type="hidden" name="id" id="skill_id">
+
+          <div class="mb-3">
+            <label class="fw-bold">Skills</label>
+
+            <div class="input-group">
+              <span class="input-group-text bg-dark text-white">
+                <i class="fas fa-code"></i>
+              </span>
+
+              <input type="text" 
+                name="skills" 
+                id="skillInput"
+                class="form-control"
+                placeholder="HTML, CSS, JavaScript"
+                required>
+            </div>
+
+            <small class="text-muted">
+              Enter comma separated skills
+            </small>
+          </div>
+
+          <!-- PREVIEW -->
+          <div class="mb-3">
+            <label class="fw-bold">Preview</label>
+            <div id="previewBox"></div>
+          </div>
+
+          <button class="btn btn-primary w-100">
+            Save
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+
+    <!-- ================= RIGHT : TABLE ================= -->
+    <div class="col-md-7">
+      <div class="card shadow p-4">
+
+        <h4 class="text-center mb-3">
+          <i class="fas fa-list"></i> Skill List
+        </h4>
+
+        <table class="table table-bordered table-hover text-center">
+
+          <thead class="table-dark">
+            <tr>
+              <th>#</th>
+              <th>Skills</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <% if(skills_data && skills_data.length > 0){ %>
+
+              <% skills_data.forEach(function(s, i){ %>
+
+                <tr>
+                  <td><%= i+1 %></td>
+
+                  <td>
+                    <% let arr = s.skills.split(","); %>
+
+                    <% arr.forEach(function(skill){ %>
+                      <span class="badge bg-primary m-1">
+                        <%= skill.trim() %>
+                      </span>
+                    <% }) %>
+                  </td>
+
+                  <td>
+
+                    <!-- EDIT -->
+                    <button class="btn btn-sm btn-warning"
+                      onclick="editSkill('<%= s.id %>', '<%= s.skills %>')">
+                      <i class="fas fa-edit"></i>
+                    </button>
+
+                    <!-- DELETE -->
+                    <a href="/admin/delete_skill/<%= s.id %>" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Delete this skill?')">
+                      <i class="fas fa-trash"></i>
+                    </a>
+
+                  </td>
+                </tr>
+
+              <% }) %>
+
+            <% } else { %>
+
+              <tr>
+                <td colspan="3">No Skills Found</td>
+              </tr>
+
+            <% } %>
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+let input = document.getElementById("skillInput");
+let preview = document.getElementById("previewBox");
+let idField = document.getElementById("skill_id");
+
+// preview
+function showPreview() {
+  let val = input.value;
+  let arr = val.split(",");
+
+  preview.innerHTML = "";
+
+  arr.forEach(skill => {
+    if(skill.trim() !== ""){
+      let span = document.createElement("span");
+      span.className = "badge bg-success m-1";
+      span.innerText = skill.trim();
+      preview.appendChild(span);
+    }
+  });
+}
+
+input.addEventListener("keyup", showPreview);
+
+// edit
+function editSkill(id, skills){
+  idField.value = id;
+  input.value = skills;
+  showPreview();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+showPreview();
+
+</script>
+
+<%- include('Footer.ejs') %>

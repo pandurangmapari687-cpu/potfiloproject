@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Login</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    .login-wrapper {
+      height: 100vh;
+      display: flex;
+    }
+
+    /* LEFT SIDE */
+    .left-side {
+      flex: 1;
+      background: linear-gradient(135deg, #373573, #4a90e2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .left-side img {
+      width: 70%;
+      max-width: 400px;
+    }
+
+    /* RIGHT SIDE */
+    .right-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+    }
+
+    .login-box {
+      width: 80%;
+      max-width: 350px;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .login-box h3 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .form-control {
+      margin-bottom: 15px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: #373573;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #2b295f;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .login-wrapper {
+        flex-direction: column;
+      }
+
+      .left-side {
+        display: none;
+      }
+    }
+
+    .left-side img {
+  width: 350px;      /* image width */
+  height: 350px;     /* image height */
+  object-fit: contain;
+}
+  </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+  <!-- LEFT IMAGE SIDE -->
+  <div class="left-side">
+    <img src="https://cdn-icons-png.flaticon.com/512/295/295128.png" alt="Login Image">
+  </div>
+
+  <!-- RIGHT LOGIN SIDE -->
+  <div class="right-side">
+
+    <div class="login-box">
+
+      <h3>Admin Login</h3>
+
+      <form action="/admin/login" method="POST">
+
+        <input type="text" name="username" class="form-control" placeholder="Username" required>
+
+        <input type="password" name="password" class="form-control" placeholder="Password" required>
+
+        <button class="btn btn-primary">Login</button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
