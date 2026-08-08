@@ -366,45 +366,253 @@
   margin-top: 10px;
   font-size: 1rem;
 }
-    /* skills */
-    #skills {
-  padding: 70px 0;
-  background: #fbf8fc;
+
+
+
+
+
+
+
+
+
+```css
+/* =========================================================
+   TECHNICAL SKILLS - SMALL BLUE CARDS
+   ========================================================= */
+
+.technical-skills {
+    width: 100%;
+    padding: 60px 20px;
+    box-sizing: border-box;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 20px;
+.technical-skills-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
 }
 
-.skill-card {
-  background: #ffffff;
-  border-radius: 15px;
-  padding: 20px;
-  text-align: center;
-  transition: 0.3s;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+
+/* ================= TITLE ================= */
+
+.technical-skills .section-title {
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 35px;
 }
 
-.skill-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+
+/* ================= GRID ================= */
+
+.technical-skills .skills-grid {
+    width: 100%;
+
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(5, 1fr) !important;
+
+    gap: 15px;
+
+    box-sizing: border-box;
 }
 
-/* ICON */
-.skill-icon {
-  font-size: 30px;
-  margin-bottom: 10px;
-  color: #3b82f6;
+
+/* ================= SMALL BLUE CARD ================= */
+
+.technical-skills .skill-card {
+
+    width: 100%;
+    height: 115px;
+
+    padding: 15px 8px;
+
+    box-sizing: border-box;
+
+    background: #eff6ff;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 12px;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    text-align: center;
+
+    transition: all 0.25s ease;
+
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.08);
 }
 
-/* TEXT */
-.skill-card span {
-  font-size: 14px;
-  font-weight: 600;
-  color: #333;
+
+/* ================= HOVER ================= */
+
+.technical-skills .skill-card:hover {
+
+    background: #dbeafe;
+
+    border-color: #3b82f6;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 7px 16px rgba(37, 99, 235, 0.18);
+
 }
+
+
+/* ================= ICON ================= */
+
+.technical-skills .skill-icon {
+
+    width: 42px;
+    height: 42px;
+
+    margin-bottom: 8px;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+}
+
+
+.technical-skills .skill-icon i {
+
+    font-size: 30px;
+
+    line-height: 1;
+
+}
+
+
+/* ================= NAME ================= */
+
+.technical-skills .skill-name {
+
+    width: 100%;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #1e3a8a;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    white-space: normal;
+
+}
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 992px) {
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(4, 1fr) !important;
+
+        gap: 13px;
+
+    }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .technical-skills {
+
+        padding: 45px 15px;
+
+    }
+
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr) !important;
+
+        gap: 10px;
+
+    }
+
+
+    .technical-skills .skill-card {
+
+        height: 105px;
+
+        padding: 10px 5px;
+
+    }
+
+
+    .technical-skills .skill-icon {
+
+        width: 38px;
+        height: 38px;
+
+        margin-bottom: 6px;
+
+    }
+
+
+    .technical-skills .skill-icon i {
+
+        font-size: 27px;
+
+    }
+
+
+    .technical-skills .skill-name {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* ================= VERY SMALL MOBILE ================= */
+
+@media (max-width: 380px) {
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr) !important;
+
+        gap: 10px;
+
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
     /* projects */
     .projects-grid {
       display: grid;
@@ -781,56 +989,160 @@
 
   </div>
 </section>
-<section id="skills">
-  <div class="container">
-    
-    <h2 class="section-title">
-      <i class="fas fa-code"></i> Technical Skills
-    </h2>
 
-    <div class="skills-grid">
 
-      <% if (skills_data && skills_data.length > 0) { %>
 
-        <% skills_data.forEach(function(row){ %>
 
-          <% let skillsArr = row.skills.split(","); %>
 
-          <% skillsArr.forEach(function(skill){ %>
 
-            <div class="skill-card">
 
-              <!-- ICON -->
-              <div class="skill-icon">
-                <% if(skill.trim().toLowerCase() == "html"){ %>
-                  <i class="fab fa-html5"></i>
-                <% } else if(skill.trim().toLowerCase() == "css"){ %>
-                  <i class="fab fa-css3-alt"></i>
-                <% } else if(skill.trim().toLowerCase() == "javascript"){ %>
-                  <i class="fab fa-js"></i>
-                <% } else if(skill.trim().toLowerCase() == "nodejs"){ %>
-                  <i class="fab fa-node-js"></i>
-                <% } else if(skill.trim().toLowerCase() == "mysql"){ %>
-                  <i class="fas fa-database"></i>
-                <% } else { %>
-                  <i class="fas fa-code"></i>
-                <% } %>
-              </div>
 
-              <!-- TEXT -->
-              <span><%= skill.trim() %></span>
 
-            </div>
+<!-- ================= TECHNICAL SKILLS ================= -->
 
-          <% }) %>
+<section id="skills" class="technical-skills">
 
-        <% }) %>
+    <div class="technical-skills-container">
 
-      <% } %>
+        <h2 class="section-title">
+            <i class="fas fa-code"></i>
+            Technical Skills
+        </h2>
+
+        <div class="skills-grid">
+
+            <% if (skills_data && skills_data.length > 0) { %>
+
+                <% skills_data.forEach(function(row) { %>
+
+                    <%
+                        let skillsArr = row.skills
+                            ? row.skills.split(",")
+                            : [];
+                    %>
+
+                    <% skillsArr.forEach(function(skill) { %>
+
+                        <%
+                            let skillName = skill.trim();
+                            let key = skillName.toLowerCase();
+                            let icon = "fas fa-code";
+
+                            if (key === "html")
+                                icon = "fab fa-html5";
+
+                            else if (key === "css")
+                                icon = "fab fa-css3-alt";
+
+                            else if (key === "javascript" || key === "js")
+                                icon = "fab fa-js";
+
+                            else if (
+                                key === "react" ||
+                                key === "react js" ||
+                                key === "reactjs"
+                            )
+                                icon = "fab fa-react";
+
+                            else if (
+                                key === "nodejs" ||
+                                key === "node js" ||
+                                key === "node.js"
+                            )
+                                icon = "fab fa-node-js";
+
+                            else if (key === "java")
+                                icon = "fab fa-java";
+
+                            else if (key === "php")
+                                icon = "fab fa-php";
+
+                            else if (key === "github")
+                                icon = "fab fa-github";
+
+                            else if (key === "jquery" || key === "jqauery")
+                                icon = "devicon-jquery-plain";
+
+                            else if (key === "bootstrap")
+                                icon = "devicon-bootstrap-plain";
+
+                            else if (
+                                key === "mongodb" ||
+                                key === "mongo db"
+                            )
+                                icon = "devicon-mongodb-plain";
+
+                            else if (
+                                key === "mysql" ||
+                                key === "my sql"
+                            )
+                                icon = "fas fa-database";
+
+                            else if (key === "babel")
+                                icon = "devicon-babel-plain";
+
+                            else if (key === "api")
+                                icon = "fas fa-link";
+
+                            else if (
+                                key === "data structure" ||
+                                key === "data structures" ||
+                                key === "data sturcture"
+                            )
+                                icon = "fas fa-sitemap";
+
+                            else if (key === "dbms")
+                                icon = "fas fa-server";
+                        %>
+
+
+                        <!-- SKILL CARD -->
+
+                        <div class="skill-card">
+
+                            <div class="skill-icon">
+                                <i class="<%= icon %>"></i>
+                            </div>
+
+                            <div class="skill-name">
+                                <%= skillName %>
+                            </div>
+
+                        </div>
+
+                    <% }) %>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <div class="no-skills">
+                    No skills added yet.
+                </div>
+
+            <% } %>
+
+        </div>
 
     </div>
-  </div>
+
 </section>
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
   <!-- Education Section -->

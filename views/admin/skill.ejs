@@ -1,171 +1,664 @@
+```ejs
 <%- include('Navbar.ejs') %>
 
-<div class="container mt-5">
+<div class="container-fluid mt-4">
+    <div class="row g-4">
 
-  <div class="row">
+        <!-- ================= LEFT : ADD SKILL ================= -->
+        <div class="col-md-5">
+            <div class="card shadow p-4">
 
-    <!-- ================= LEFT : FORM ================= -->
-    <div class="col-md-5">
-      <div class="card shadow p-4">
+                <h4 class="text-center mb-4">
+                    <i class="fas fa-code"></i>
+                    Add Skills
+                </h4>
 
-        <h4 class="text-center mb-3">
-          <i class="fas fa-code"></i> Add Skills
-        </h4>
+                <form action="/admin/save_skills" method="POST">
 
-        <form action="/admin/save_skills" method="POST">
+                    <input type="hidden" name="id" id="skill_id">
 
-          <input type="hidden" name="id" id="skill_id">
+                    <div class="mb-3">
 
-          <div class="mb-3">
-            <label class="fw-bold">Skills</label>
+                        <label class="fw-bold mb-2">
+                            Skills
+                        </label>
 
-            <div class="input-group">
-              <span class="input-group-text bg-dark text-white">
-                <i class="fas fa-code"></i>
-              </span>
+                        <div class="input-group">
 
-              <input type="text" 
-                name="skills" 
-                id="skillInput"
-                class="form-control"
-                placeholder="HTML, CSS, JavaScript"
-                required>
-            </div>
+                            <span class="input-group-text bg-dark text-white">
+                                <i class="fas fa-code"></i>
+                            </span>
 
-            <small class="text-muted">
-              Enter comma separated skills
-            </small>
-          </div>
+                            <input
+                                type="text"
+                                name="skills"
+                                id="skillInput"
+                                class="form-control"
+                                placeholder="HTML, CSS, JavaScript"
+                                required
+                            >
 
-          <!-- PREVIEW -->
-          <div class="mb-3">
-            <label class="fw-bold">Preview</label>
-            <div id="previewBox"></div>
-          </div>
+                        </div>
 
-          <button class="btn btn-primary w-100">
-            Save
-          </button>
+                        <small class="text-muted">
+                            Enter comma separated skills
+                        </small>
 
-        </form>
-
-      </div>
-    </div>
+                    </div>
 
 
-    <!-- ================= RIGHT : TABLE ================= -->
-    <div class="col-md-7">
-      <div class="card shadow p-4">
+                    <!-- ================= PREVIEW ================= -->
 
-        <h4 class="text-center mb-3">
-          <i class="fas fa-list"></i> Skill List
-        </h4>
+                    <div class="mb-3">
 
-        <table class="table table-bordered table-hover text-center">
+                        <label class="fw-bold mb-2">
+                            Preview
+                        </label>
 
-          <thead class="table-dark">
-            <tr>
-              <th>#</th>
-              <th>Skills</th>
-              <th>Action</th>
-            </tr>
-          </thead>
+                        <div
+                            id="previewBox"
+                            class="border rounded p-3 bg-light"
+                            style="min-height:70px;"
+                        >
+                            <span class="text-muted">
+                                Skill preview will appear here...
+                            </span>
+                        </div>
 
-          <tbody>
+                    </div>
 
-            <% if(skills_data && skills_data.length > 0){ %>
 
-              <% skills_data.forEach(function(s, i){ %>
-
-                <tr>
-                  <td><%= i+1 %></td>
-
-                  <td>
-                    <% let arr = s.skills.split(","); %>
-
-                    <% arr.forEach(function(skill){ %>
-                      <span class="badge bg-primary m-1">
-                        <%= skill.trim() %>
-                      </span>
-                    <% }) %>
-                  </td>
-
-                  <td>
-
-                    <!-- EDIT -->
-                    <button class="btn btn-sm btn-warning"
-                      onclick="editSkill('<%= s.id %>', '<%= s.skills %>')">
-                      <i class="fas fa-edit"></i>
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        id="saveBtn"
+                    >
+                        <i class="fas fa-save"></i>
+                        Save Skills
                     </button>
 
-                    <!-- DELETE -->
-                    <a href="/admin/delete_skill/<%= s.id %>" 
-                       class="btn btn-sm btn-danger"
-                       onclick="return confirm('Delete this skill?')">
-                      <i class="fas fa-trash"></i>
-                    </a>
+                </form>
 
-                  </td>
-                </tr>
+            </div>
+        </div>
 
-              <% }) %>
 
-            <% } else { %>
 
-              <tr>
-                <td colspan="3">No Skills Found</td>
-              </tr>
+        <!-- ================= RIGHT : SKILL LIST ================= -->
 
-            <% } %>
+        <div class="col-md-7">
 
-          </tbody>
+            <div class="card shadow p-4">
 
-        </table>
+                <h4 class="text-center mb-4">
+                    <i class="fas fa-list"></i>
+                    Skill List
+                </h4>
 
-      </div>
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover text-center align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>#</th>
+                                <th>Skills</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <% if (skills_data && skills_data.length > 0) { %>
+
+                                <% skills_data.forEach(function(s, i) { %>
+
+                                    <tr>
+
+                                        <td>
+                                            <%= i + 1 %>
+                                        </td>
+
+
+                                        <td>
+
+                                            <%
+                                                let arr = s.skills
+                                                    ? s.skills.split(",")
+                                                    : [];
+                                            %>
+
+
+                                            <% arr.forEach(function(skill) { %>
+
+                                                <%
+                                                    let skillName = skill.trim();
+                                                    let key = skillName.toLowerCase();
+
+                                                    let icon = "fas fa-code";
+
+
+                                                    /* ================= ICONS ================= */
+
+                                                    if (key === "html") {
+
+                                                        icon =
+                                                            "devicon-html5-plain colored";
+
+                                                    }
+
+                                                    else if (key === "css") {
+
+                                                        icon =
+                                                            "devicon-css3-plain colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "javascript" ||
+                                                        key === "js"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-javascript-plain colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "jquery" ||
+                                                        key === "jqauery"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-jquery-plain colored";
+
+                                                    }
+
+                                                    else if (key === "bootstrap") {
+
+                                                        icon =
+                                                            "devicon-bootstrap-plain colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "react" ||
+                                                        key === "react js" ||
+                                                        key === "reactjs"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-react-original colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "node js" ||
+                                                        key === "node.js" ||
+                                                        key === "nodejs"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-nodejs-plain colored";
+
+                                                    }
+
+                                                    else if (key === "java") {
+
+                                                        icon =
+                                                            "devicon-java-plain colored";
+
+                                                    }
+
+                                                    else if (key === "php") {
+
+                                                        icon =
+                                                            "devicon-php-plain colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "mysql" ||
+                                                        key === "my sql"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-mysql-plain colored";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "mongodb" ||
+                                                        key === "mongo db"
+                                                    ) {
+
+                                                        icon =
+                                                            "devicon-mongodb-plain colored";
+
+                                                    }
+
+                                                    else if (key === "github") {
+
+                                                        icon =
+                                                            "devicon-github-original";
+
+                                                    }
+
+                                                    else if (key === "babel") {
+
+                                                        icon =
+                                                            "devicon-babel-plain colored";
+
+                                                    }
+
+                                                    else if (key === "api") {
+
+                                                        icon =
+                                                            "fas fa-link";
+
+                                                    }
+
+                                                    else if (
+                                                        key === "data structure" ||
+                                                        key === "data structures" ||
+                                                        key === "data sturcture"
+                                                    ) {
+
+                                                        icon =
+                                                            "fas fa-diagram-project";
+
+                                                    }
+
+                                                    else if (key === "dbms") {
+
+                                                        icon =
+                                                            "fas fa-database";
+
+                                                    }
+
+                                                %>
+
+
+                                                <!-- ================= SKILL CARD ================= -->
+
+                                                <span
+                                                    class="skill-badge m-1"
+                                                >
+
+                                                    <i
+                                                        class="<%= icon %>"
+                                                    ></i>
+
+                                                    <span>
+                                                        <%= skillName %>
+                                                    </span>
+
+                                                </span>
+
+
+                                            <% }); %>
+
+                                        </td>
+
+
+                                        <!-- ================= ACTION ================= -->
+
+                                        <td>
+
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-warning editBtn"
+                                                data-id="<%= s.id %>"
+                                                data-skills="<%= s.skills %>"
+                                                title="Edit"
+                                            >
+
+                                                <i class="fas fa-edit"></i>
+
+                                            </button>
+
+
+                                            <a
+                                                href="/admin/delete_skill/<%= s.id %>"
+                                                class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Are you sure you want to delete this skill?')"
+                                                title="Delete"
+                                            >
+
+                                                <i class="fas fa-trash"></i>
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+
+                                <% }); %>
+
+
+                            <% } else { %>
+
+                                <tr>
+
+                                    <td
+                                        colspan="3"
+                                        class="text-muted py-4"
+                                    >
+
+                                        <i class="fas fa-info-circle"></i>
+
+                                        No Skills Found
+
+                                    </td>
+
+                                </tr>
+
+                            <% } %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-
-  </div>
 </div>
 
 
-<!-- ================= SCRIPT ================= -->
+
+<!-- ================= CSS ================= -->
+
+<style>
+
+    .skill-badge {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 7px;
+
+        padding: 9px 13px;
+
+        border-radius: 8px;
+
+        background: #f1f5f9;
+
+        color: #222;
+
+        border: 1px solid #ddd;
+
+        font-size: 14px;
+
+        font-weight: 600;
+
+        transition: 0.2s;
+
+    }
+
+
+    .skill-badge i {
+
+        font-size: 21px;
+
+    }
+
+
+    .skill-badge:hover {
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+    }
+
+</style>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
 <script>
 
-let input = document.getElementById("skillInput");
-let preview = document.getElementById("previewBox");
-let idField = document.getElementById("skill_id");
+    const skillInput =
+        document.getElementById("skillInput");
 
-// preview
-function showPreview() {
-  let val = input.value;
-  let arr = val.split(",");
+    const previewBox =
+        document.getElementById("previewBox");
 
-  preview.innerHTML = "";
 
-  arr.forEach(skill => {
-    if(skill.trim() !== ""){
-      let span = document.createElement("span");
-      span.className = "badge bg-success m-1";
-      span.innerText = skill.trim();
-      preview.appendChild(span);
+    /* ================= ICON FUNCTION ================= */
+
+    function getIcon(skill) {
+
+        let key =
+            skill.trim().toLowerCase();
+
+
+        if (key === "html")
+            return "devicon-html5-plain colored";
+
+
+        if (key === "css")
+            return "devicon-css3-plain colored";
+
+
+        if (
+            key === "javascript" ||
+            key === "js"
+        )
+            return "devicon-javascript-plain colored";
+
+
+        if (
+            key === "jquery" ||
+            key === "jqauery"
+        )
+            return "devicon-jquery-plain colored";
+
+
+        if (key === "bootstrap")
+            return "devicon-bootstrap-plain colored";
+
+
+        if (
+            key === "react" ||
+            key === "react js" ||
+            key === "reactjs"
+        )
+            return "devicon-react-original colored";
+
+
+        if (
+            key === "node js" ||
+            key === "node.js" ||
+            key === "nodejs"
+        )
+            return "devicon-nodejs-plain colored";
+
+
+        if (key === "java")
+            return "devicon-java-plain colored";
+
+
+        if (key === "php")
+            return "devicon-php-plain colored";
+
+
+        if (
+            key === "mysql" ||
+            key === "my sql"
+        )
+            return "devicon-mysql-plain colored";
+
+
+        if (
+            key === "mongodb" ||
+            key === "mongo db"
+        )
+            return "devicon-mongodb-plain colored";
+
+
+        if (key === "github")
+            return "devicon-github-original";
+
+
+        if (key === "babel")
+            return "devicon-babel-plain colored";
+
+
+        if (key === "api")
+            return "fas fa-link";
+
+
+        if (
+            key === "data structure" ||
+            key === "data structures" ||
+            key === "data sturcture"
+        )
+            return "fas fa-diagram-project";
+
+
+        if (key === "dbms")
+            return "fas fa-database";
+
+
+        return "fas fa-code";
+
     }
-  });
-}
 
-input.addEventListener("keyup", showPreview);
 
-// edit
-function editSkill(id, skills){
-  idField.value = id;
-  input.value = skills;
-  showPreview();
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    /* ================= PREVIEW ================= */
 
-showPreview();
+    skillInput.addEventListener(
+        "input",
+        function () {
+
+            let value =
+                skillInput.value.trim();
+
+
+            previewBox.innerHTML = "";
+
+
+            if (value === "") {
+
+                previewBox.innerHTML =
+                    '<span class="text-muted">Skill preview will appear here...</span>';
+
+                return;
+
+            }
+
+
+            let skills =
+                value.split(",");
+
+
+            skills.forEach(function (skill) {
+
+                let name =
+                    skill.trim();
+
+
+                if (name === "")
+                    return;
+
+
+                let icon =
+                    getIcon(name);
+
+
+                let badge =
+                    document.createElement("span");
+
+
+                badge.className =
+                    "skill-badge m-1";
+
+
+                badge.innerHTML =
+                    '<i class="' +
+                    icon +
+                    '"></i>' +
+                    '<span>' +
+                    name +
+                    '</span>';
+
+
+                previewBox.appendChild(
+                    badge
+                );
+
+            });
+
+        }
+    );
+
+
+
+    /* ================= EDIT ================= */
+
+    const editButtons =
+        document.querySelectorAll(".editBtn");
+
+
+    editButtons.forEach(
+        function (button) {
+
+            button.addEventListener(
+                "click",
+                function () {
+
+                    let id =
+                        this.getAttribute("data-id");
+
+
+                    let skills =
+                        this.getAttribute("data-skills");
+
+
+                    document.getElementById(
+                        "skill_id"
+                    ).value = id;
+
+
+                    skillInput.value =
+                        skills;
+
+
+                    document.getElementById(
+                        "saveBtn"
+                    ).innerHTML =
+                        '<i class="fas fa-edit"></i> Update Skills';
+
+
+                    skillInput.dispatchEvent(
+                        new Event("input")
+                    );
+
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+
+                }
+            );
+
+        }
+    );
 
 </script>
 
+
 <%- include('Footer.ejs') %>
+```

@@ -39,3 +39,266 @@ section {
     padding: 10px 15px;
     font-size: 0.9rem;
 }
+
+ 
+.technical-skills {
+    width: 100%;
+    padding: 70px 20px;
+    box-sizing: border-box;
+}
+
+.technical-skills-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* ================= TITLE ================= */
+
+.technical-skills .section-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 40px 0;
+}
+
+
+/* ================= GRID ================= */
+
+.technical-skills .skills-grid {
+    width: 100%;
+
+    display: grid !important;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr)) !important;
+
+    gap: 25px;
+
+    align-items: stretch;
+
+    box-sizing: border-box;
+}
+
+
+/* ================= CARD ================= */
+
+.technical-skills .skill-card {
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 150px;
+
+    padding: 25px 15px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 15px;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    text-align: center;
+
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================= HOVER ================= */
+
+.technical-skills .skill-card:hover {
+
+    transform: translateY(-7px);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
+
+}
+
+
+/* ================= ICON BOX ================= */
+
+.technical-skills .skill-icon {
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 12px;
+
+    display: flex !important;
+
+    align-items: center !important;
+
+    justify-content: center !important;
+
+    flex-shrink: 0;
+
+}
+
+
+/* ================= ICON ================= */
+
+.technical-skills .skill-icon i {
+
+    font-size: 42px;
+
+    line-height: 1;
+
+}
+
+
+/* ================= NAME ================= */
+
+.technical-skills .skill-name {
+
+    width: 100%;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    text-align: center;
+
+    word-break: break-word;
+
+}
+
+
+/* ================= EMPTY ================= */
+
+.technical-skills .no-skills {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr)) !important;
+
+        gap: 20px;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .technical-skills {
+
+        padding: 50px 15px;
+
+    }
+
+
+    .technical-skills .section-title {
+
+        font-size: 27px;
+
+        margin-bottom: 30px;
+
+    }
+
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 15px;
+
+    }
+
+
+    .technical-skills .skill-card {
+
+        min-height: 130px;
+
+        padding: 20px 10px;
+
+    }
+
+
+    .technical-skills .skill-icon {
+
+        width: 50px;
+        height: 50px;
+
+        margin-bottom: 10px;
+
+    }
+
+
+    .technical-skills .skill-icon i {
+
+        font-size: 34px;
+
+    }
+
+
+    .technical-skills .skill-name {
+
+        font-size: 14px;
+
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    .technical-skills .skills-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 10px;
+
+    }
+
+
+    .technical-skills .skill-card {
+
+        min-height: 115px;
+
+    }
+
+}
+
